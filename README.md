@@ -13,9 +13,9 @@ This is an alpha. It is not made or approved by EBC.
 
 ## How to use it
 
-Install it, and turn it on in the control panel under *Music → Radio → Providers*.
+Install it, and turn it on in the control panel under *Library → Radio → Providers*.
 
-Rádio MEC FM and Rádio Nacional do Rio are in "what is on the radio"; the others are known by name, and you can choose them in the panel.
+Rádio MEC FM and Rádio Nacional do Rio are in "what is on the radio"; find and add the others with the search in the panel.
 Rádio Nacional do Alto Solimões is left out: it is in another time zone, and its site doesn't say which its times are in.
 
 ## You turn it on yourself
