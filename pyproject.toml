@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-radio-provider-ebc"
+version = "0.1.0a1"
+description = "Rádio MEC and Rádio Nacional for ovos-skill-radio: eight stations of Brazil's EBC with a week of programmes. Off until you have read EBC's terms and turn it on."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "radio", "radio guide", "ebc", "radio mec", "radio nacional", "brazil", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "ovos-skill-radio>=0.1.0a7",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-radio-provider-ebc"
+Issues = "https://github.com/emkay-voice/ovos-radio-provider-ebc/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-ebc/main/icon.png"
+
+[project.entry-points."ovos.radio.provider"]
+ebc = "ovos_radio_provider_ebc:EBCProvider"
+
+[tool.setuptools]
+packages = ["ovos_radio_provider_ebc"]
+
+[tool.setuptools.package-dir]
+ovos_radio_provider_ebc = ""
+
+[tool.setuptools.package-data]
+ovos_radio_provider_ebc = ["*.json", "*.png", "*.svg"]

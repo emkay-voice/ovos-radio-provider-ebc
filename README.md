@@ -1,0 +1,53 @@
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-ebc/main/icon.png' card_color='#880E4F' width='50' height='50' style='vertical-align:bottom'/> EBC radio
+
+Brazil's public radio for [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio): **Rádio MEC** (FM and AM) and **Rádio Nacional** (Rio de
+Janeiro, São Paulo, Brasília FM and AM, São Luís and Amazônia), with their programmes a week ahead. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+
+This is an alpha. It is not made or approved by EBC.
+
+## Examples
+
+- "O que está passando na Rádio MEC?"
+- "What is on Rádio MEC?", "when is Antena MEC on the radio?"
+- "Play Rádio Nacional"
+
+## How to use it
+
+Install it, and turn it on in the control panel under *Music → Radio → Providers*.
+
+Rádio MEC FM and Rádio Nacional do Rio are in "what is on the radio"; the others are known by name, and you can choose them in the panel.
+Rádio Nacional do Alto Solimões is left out: it is in another time zone, and its site doesn't say which its times are in.
+
+## You turn it on yourself
+
+[EBC's terms](https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc) are for personal use without commercial aims (1b), and
+allow reproduction when the source is named (1e). EBC is shown as the sender of each station.
+
+The provider is off until you have read that and turned it on. It
+
+- reads small answers from the stations' own sites, one for each station and weekday, at most once a day,
+- keeps the programmes on your device, for your own use,
+- passes nothing on, and puts nothing on the net again.
+
+The sound comes straight from the station's own address. Whether all this is right for you is yours to judge. This is not legal advice.
+
+## In a browser
+
+The programmes can't be read by other web pages. In Emkay in a browser the stations can be played, and the programmes are borrowed from the
+radio skill in the house, when you have an Emkay Home.
+
+## Languages
+
+The programmes are in Portuguese. The terms are explained in Emkay's 14 languages; everything except English and Danish is machine translated.
+
+## Tags
+
+#radio #radioguide #brazil #emkay
+
+## Questions and ideas
+
+Ask or share an idea in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-radio-provider-ebc/issues).
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen. That is the provider. The programmes and their names belong to Empresa Brasil de Comunicação (EBC).
