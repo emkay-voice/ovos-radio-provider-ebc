@@ -1,0 +1,20 @@
+{
+ "skill_id": "ovos-radio-provider-ebc.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-radio-provider-ebc",
+ "package_name": "ovos-radio-provider-ebc",
+ "pip_spec": "ovos-radio-provider-ebc",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "EBC",
+ "description": "Rádio MEC e Rádio Nacional, a rádio pública do Brasil, com os seus programas.",
+ "examples": [
+  "toca Rádio MEC",
+  "o que está a dar na Rádio MEC"
+ ],
+ "tags": [
+  "emkay",
+  "radio",
+  "radio guide"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-ebc/main/icon.png"
+}
