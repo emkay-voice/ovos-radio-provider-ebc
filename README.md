@@ -2,7 +2,7 @@
 
 Brazil's public radio for
 [ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): **Rádio MEC** (FM and AM) and **Rádio Nacional** (Rio de
-Janeiro, São Paulo, Brasília FM and AM, São Luís and Amazônia), with their programmes a week ahead. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+Janeiro, São Paulo, Brasília FM and AM, São Luís and Amazônia), with their programmes a week ahead, and recordings of them. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
 To ask what is on, install [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) too: the stations play without it.
 
@@ -13,6 +13,7 @@ This is an alpha. It is not made or approved by EBC.
 - "O que está passando na Rádio MEC?"
 - "What is on Rádio MEC?", "when is Antena MEC on the radio?"
 - "Play Rádio Nacional"
+- "Play the latest episode of Repórter Nacional", "play Antena MEC from the 15th of December"
 
 ## How to use it
 
@@ -29,6 +30,7 @@ allow reproduction when the source is named (1e). EBC is shown as the sender of 
 The provider is off until you have read that and turned it on. It
 
 - reads small answers from the stations' own sites, one for each station and weekday, at most once a day,
+- asks the station's site for a programme's episodes when you ask for a recording; the music programmes seldom have one,
 - keeps the programmes on your device, for your own use,
 - passes nothing on, and puts nothing on the net again.
 

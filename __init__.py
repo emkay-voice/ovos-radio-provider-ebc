@@ -13,7 +13,7 @@
 # limitations under the License.
 
 """Rádio MEC and Rádio Nacional for ovos-media-provider-radio: the stations of Empresa Brasil de Comunicação, with their programmes, a
-week ahead.
+week ahead, and recordings of them.
 
 The programmes come from the stations' own sites, a small answer for each station and weekday. EBC's terms are for personal use
 and allow reproduction when the source is named. Off until the user has read them (`terms`).
@@ -25,11 +25,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from ovos_broadcast_guide import sure
 from ovos_media_provider_radio.provider import Programme, RadioProvider, Station, fetch
 
 SITE = "https://{site}.ebc.com.br"
 PLAN = SITE + "/++api++/@schedule?broadcaster={station}&week_day={weekday}"
 NAMES = SITE + "/++api++/@programs-schedule"
+#: a programme's episodes by when they were put there
+EPISODES = SITE + "/++api++/programas/{programme}/@search?portal_type=Conteudo&fullobjects=1&sort_on=effective&b_size=10"
 ZONE = ZoneInfo("America/Sao_Paulo")
 #: says who is asking
 AGENT = {"User-Agent": "ovos-radio-provider-ebc (+https://github.com/emkay-voice/ovos-radio-provider-ebc)", "Accept": "application/json"}
@@ -77,6 +80,20 @@ def read_day(plan, names, day):
     return sorted(out, key=lambda p: p.start)
 
 
+def read_episodes(items):
+    """The recordings among a programme's episodes. Not every one has its sound there."""
+    out = []
+    for i in items:
+        url = (i.get("audio") or {}).get("download") or ""
+        stamp = i.get("date_airing") or i.get("effective")
+        if url.startswith("https://") and stamp and i.get("title"):
+            sent = datetime.datetime.fromisoformat(stamp)
+            if sent.time() != datetime.time():        # midnight in UTC is a date without a time
+                sent = sent.astimezone(ZONE)
+            out.append(Programme(int(sent.timestamp()), i["title"].strip(), url=url, day=sent.date()))
+    return out
+
+
 class EBCProvider(RadioProvider):
     name, title = "ebc", "EBC"
     why = "EBC's terms are for personal use, and allow reproduction when the source is named."
@@ -107,6 +124,20 @@ class EBCProvider(RadioProvider):
             plan = self._once((station, weekday), lambda w=weekday: self.get(PLAN.format(site=site, station=station, weekday=w)))
             out += read_day(plan, self._names(site), day)
         return out
+
+    def recordings(self, words, lang, day=None):
+        named = [(sure(words, p["title"]), site, token) for site in dict.fromkeys(s[1] for s in STATIONS.values()) for token, p in self._names(site).items()
+                 if p.get("title")]
+        alike, site, programme = max(named, default=(0, "", ""))
+        if alike < 0.7:
+            return []
+        address = EPISODES.format(site=site, programme=programme)
+        wanted = [address + "&sort_order=descending"]
+        if day:                                  # those up to the day, and those from it: the nearest is among them
+            after = day + datetime.timedelta(days=2)        # an episode can be put there a little later
+            wanted = [f"{wanted[0]}&effective.query={after}&effective.range=max", f"{address}&sort_order=ascending&effective.query={day}&effective.range=min"]
+        found = {p.url: p for w in wanted for p in read_episodes(self.get(w).get("items") or [])}
+        return sorted(found.values(), key=lambda p: -p.start)
 
     def stations(self, lang, country):
         return [Station(id_, name, "Empresa Brasil de Comunicação (EBC)", "https://" + stream, says, SITE.format(site=site), main)

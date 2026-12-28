@@ -44,6 +44,27 @@ def test_a_date_with_its_own_list(date, titles):
     assert [r.title for r in p.programmes(SUNDAY, SUNDAY + 86400, ["radio-mec-fm"])["radio-mec-fm"]] == titles
 
 
+def test_a_recording():
+    def episode(name, when, aired=None, sound=True):
+        return {"title": name, "effective": when, "date_airing": aired, "audio": {"download": f"https://x.example/{name}/@@download/audio"} if sound else None}
+
+    asked = []
+
+    def get(address):
+        asked.append(address)
+        if address.endswith("@programs-schedule"):
+            return [{"token": "reporter-nacional", "title": "Repórter Nacional"}] if "radionacional" in address else [{"token": "antena-mec", "title": "Antena MEC"}]
+        return {"items": [episode("silent", "2026-12-28T20:00:00+00:00", sound=False), episode("new", "2026-12-28T16:00:40+00:00", "2026-12-28T01:00:00+00:00"),
+                          episode("old", "2026-12-20T16:00:00+00:00", "2026-12-24T00:00:00+00:00")]}
+    p = EBCProvider()
+    p.get = get
+    new, old = p.recordings("repórter nacional", "pt-BR")
+    assert (new.title, new.url, str(new.day), str(old.day)) == ("new", "https://x.example/new/@@download/audio", "2026-12-27", "2026-12-24")
+    assert asked[-1].startswith("https://radionacional.ebc.com.br/++api++/programas/reporter-nacional/@search") and len(asked) == 3
+    assert len(p.recordings("repórter nacional", "pt-BR", datetime.date(2026, 12, 24))) == 2 and "query=2026-12-26" in asked[-2] and "query=2026-12-24" in asked[-1]
+    assert p.recordings("genstart", "da-DK") == []
+
+
 def test_it_is_off_until_its_terms_are_read():
     assert sorted(EBCProvider.terms) == LANGS and all("ebc.com.br" in t for t in EBCProvider.terms.values())
 
