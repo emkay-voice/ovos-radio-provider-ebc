@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-radio-provider-ebc"
-version = "0.1.0a1"
-description = "Rádio MEC and Rádio Nacional for ovos-skill-radio: eight stations of Brazil's EBC with a week of programmes. Off until you have read EBC's terms and turn it on."
+version = "0.1.0a2"
+description = "Rádio MEC and Rádio Nacional for Emkay and OpenVoiceOS: eight stations of Brazil's EBC with a week of programmes. Off until you have read EBC's terms and turn it on."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "emkay-voice"}]
@@ -21,7 +21,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "ovos-skill-radio>=0.1.0a7",
+    "ovos-media-provider-radio>=0.1.0a1",
     "tzdata",
 ]
 

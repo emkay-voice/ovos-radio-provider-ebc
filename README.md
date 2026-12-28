@@ -1,7 +1,10 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-radio-provider-ebc/main/icon.png' card_color='#880E4F' width='50' height='50' style='vertical-align:bottom'/> EBC radio
 
-Brazil's public radio for [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio): **Rádio MEC** (FM and AM) and **Rádio Nacional** (Rio de
+Brazil's public radio for
+[ovos-media-provider-radio](https://github.com/emkay-voice/ovos-media-provider-radio): **Rádio MEC** (FM and AM) and **Rádio Nacional** (Rio de
 Janeiro, São Paulo, Brasília FM and AM, São Luís and Amazônia), with their programmes a week ahead. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+
+To ask what is on, install [ovos-skill-radio](https://github.com/emkay-voice/ovos-skill-radio) too: the stations play without it.
 
 This is an alpha. It is not made or approved by EBC.
 
@@ -33,7 +36,7 @@ The sound comes straight from the station's own address. Whether all this is rig
 
 ## Without the control panel
 
-This provider is turned on in the radio skill's settings, `~/.config/mycroft/skills/ovos-skill-radio.emkay-voice/settings.json`,
+This provider is turned on in the radio's settings, `~/.config/mycroft/media_providers/radio.json`,
 by its name `ebc` in `accepted`. It has no other settings.
 
 First read [EBC's terms](https://www.ebc.com.br/termos-de-uso-e-condicoes-gerais-do-portal-da-ebc) and [You turn it on
@@ -45,7 +48,7 @@ yourself](#you-turn-it-on-yourself) above. Turning it on means you have read and
 }
 ```
 
-OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep the rest. If there already is
+Make the file if it isn't there. If it is, add your line inside its `{ }` and keep the rest. If there already is
 an `accepted`, add the name to its list. Restart OpenVoiceOS afterwards. Take the name out of the list to turn it off again.
 
 ## In a browser

@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Rádio MEC and Rádio Nacional for ovos-skill-radio: the stations of Empresa Brasil de Comunicação, with their programmes, a
+"""Rádio MEC and Rádio Nacional for ovos-media-provider-radio: the stations of Empresa Brasil de Comunicação, with their programmes, a
 week ahead.
 
 The programmes come from the stations' own sites, a small answer for each station and weekday. EBC's terms are for personal use
@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from ovos_skill_radio.provider import Programme, RadioProvider, Station, fetch
+from ovos_media_provider_radio.provider import Programme, RadioProvider, Station, fetch
 
 SITE = "https://{site}.ebc.com.br"
 PLAN = SITE + "/++api++/@schedule?broadcaster={station}&week_day={weekday}"
